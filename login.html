@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Login | Secure Login{% endblock %}
+{% block content %}
+  <section class="auth-panel">
+    <div>
+      <p class="eyebrow">Account Access</p>
+      <h1>Sign in securely</h1>
+      <p class="muted">Use your username or email and password to continue.</p>
+    </div>
+
+    <form method="post" novalidate>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+      <label for="identifier">Username or email</label>
+      <input id="identifier" name="identifier" value="{{ identifier or '' }}" autocomplete="username" required>
+
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+
+      <button type="submit">Login</button>
+    </form>
+
+    <p class="switch">New here? <a href="{{ url_for('register') }}">Create an account</a></p>
+  </section>
+{% endblock %}

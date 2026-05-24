@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Verify 2FA | Secure Login{% endblock %}
+{% block content %}
+  <section class="auth-panel">
+    <div>
+      <p class="eyebrow">Second Step</p>
+      <h1>Enter your authentication code</h1>
+      <p class="muted">Open your authenticator app and enter the current six-digit code.</p>
+    </div>
+
+    <form method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label for="code">Six-digit code</label>
+      <input id="code" name="code" inputmode="numeric" pattern="[0-9]{6}" autocomplete="one-time-code" required>
+      <button type="submit">Verify</button>
+    </form>
+  </section>
+{% endblock %}

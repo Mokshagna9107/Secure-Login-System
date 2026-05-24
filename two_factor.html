@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Two-Factor Authentication | Secure Login{% endblock %}
+{% block content %}
+  <section class="auth-panel wide">
+    <div>
+      <p class="eyebrow">Two-Factor Authentication</p>
+      <h1>{{ "2FA is enabled" if g.user["totp_enabled"] else "Add a second sign-in step" }}</h1>
+      <p class="muted">Use any authenticator app that supports time-based one-time passwords.</p>
+    </div>
+
+    {% if g.user["totp_enabled"] %}
+      <form method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="action" value="disable">
+        <button type="submit" class="danger">Disable 2FA</button>
+      </form>
+    {% elif g.user["totp_secret"] %}
+      <div class="setup-box">
+        <label>Manual setup key</label>
+        <code>{{ g.user["totp_secret"] }}</code>
+        <label>Authenticator URI</label>
+        <code class="wrap">{{ otpauth_uri }}</code>
+      </div>
+      <form method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="action" value="enable">
+        <label for="code">Six-digit code</label>
+        <input id="code" name="code" inputmode="numeric" pattern="[0-9]{6}" autocomplete="one-time-code" required>
+        <button type="submit">Verify and enable</button>
+      </form>
+    {% else %}
+      <form method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="action" value="start">
+        <button type="submit">Start 2FA setup</button>
+      </form>
+    {% endif %}
+  </section>
+{% endblock %}

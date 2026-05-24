@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | Secure Login{% endblock %}
+{% block content %}
+  <section class="dashboard">
+    <p class="eyebrow">Session Active</p>
+    <h1>Welcome, {{ g.user["username"] }}</h1>
+    <p class="muted">Your authenticated session is active and protected by an HTTP-only cookie.</p>
+
+    <div class="status-grid">
+      <article>
+        <span>Password</span>
+        <strong>bcrypt hashed</strong>
+      </article>
+      <article>
+        <span>2FA</span>
+        <strong>{{ "Enabled" if g.user["totp_enabled"] else "Available" }}</strong>
+      </article>
+      <article>
+        <span>Account email</span>
+        <strong>{{ g.user["email"] }}</strong>
+      </article>
+    </div>
+  </section>
+{% endblock %}
